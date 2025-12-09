@@ -10,6 +10,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import utils.JDBCUtils;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.Set;
 
 public class TeacherDaoImpl implements TeacherDao {
     private JdbcTemplate template = new JdbcTemplate(JDBCUtils.getDataSource());
@@ -32,6 +35,41 @@ public class TeacherDaoImpl implements TeacherDao {
             String sql = "select * from teacher";
             List<Teacher> teachers = template.query(sql, new BeanPropertyRowMapper<Teacher>(Teacher.class));
             return teachers;
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public List<Teacher> findByCollege(String college) {
+        try {
+            String sql = "select * from teacher where t_college = ?";
+            List<Teacher> teachers = template.query(sql, new BeanPropertyRowMapper<Teacher>(Teacher.class), college);
+            return teachers;
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public List<Teacher> findByCondition(Map<String, String[]> condition) {
+        try {
+            String sql = "select * from teacher where 1=1";
+            StringBuilder sb = new StringBuilder(sql);
+            Set<String> keySet = condition.keySet();
+            List<Object> params = new ArrayList<Object>();
+            for (String key : keySet) {
+                if("t_name".equals(key) || "t_id".equals(key)){
+                    String value = condition.get(key)[0];
+                    if (value != null && !"".equals(value)) {
+                        sb.append(" and "+key+" like ? ");
+                        params.add("%"+value+"%");
+                    }
+                }
+            }
+            return template.query(sb.toString(), new BeanPropertyRowMapper<Teacher>(Teacher.class), params.toArray());
         } catch (DataAccessException e) {
             e.printStackTrace();
             return null;
@@ -107,8 +145,8 @@ public class TeacherDaoImpl implements TeacherDao {
     @Override
     public void addTeacherAllInfo(Teacher t) {
         try {
-            String sql = "insert into teacher(t_id,t_name,t_sex,t_education,t_title) values(?,?,?,?,?)";
-            template.update(sql,t.getT_id(),t.getT_name(),t.getT_sex(),t.getT_education(),t.getT_title());
+            String sql = "insert into teacher(t_id,t_name,t_sex,t_education,t_title,t_college,t_department,t_class) values(?,?,?,?,?,?,?,?)";
+            template.update(sql,t.getT_id(),t.getT_name(),t.getT_sex(),t.getT_education(),t.getT_title(),t.getT_college(),t.getT_department(),t.getT_class());
         } catch (DataAccessException e) {
             e.printStackTrace();
         }
@@ -127,8 +165,8 @@ public class TeacherDaoImpl implements TeacherDao {
     @Override
     public void updateInfo(Teacher t) {
         try {
-            String sql = "update teacher set t_name =?,t_sex=?,t_education=?,t_title=? where t_id=?";
-            template.update(sql,t.getT_name(),t.getT_sex(),t.getT_education(),t.getT_title(),t.getT_id());
+            String sql = "update teacher set t_name =?,t_sex=?,t_education=?,t_title=?,t_college=?,t_department=?,t_class=? where t_id=?";
+            template.update(sql,t.getT_name(),t.getT_sex(),t.getT_education(),t.getT_title(),t.getT_college(),t.getT_department(),t.getT_class(),t.getT_id());
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -15,6 +15,8 @@ public interface StudentDao {
 
     List<Student> findAll();
 
+    List<Student> findByCollege(String college);
+
     Student findStudentidAndPassword(String id, String password);
 
     Student findStudentById(String s_id);

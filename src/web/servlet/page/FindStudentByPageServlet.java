@@ -31,7 +31,18 @@ public class FindStudentByPageServlet extends HttpServlet {
         }
 
         //获取条件查询参数
-        Map<String,String[]> condition = request.getParameterMap();
+        Map<String,String[]> condition = new java.util.HashMap<String, String[]>(request.getParameterMap());
+
+        HttpSession session = request.getSession();
+        Student student= (Student)session.getAttribute("student");
+        Admin admin= (Admin)session.getAttribute("admin");
+        Teacher teacher= (Teacher)session.getAttribute("teacher");
+
+        if (student != null) {
+            condition.put("s_college", new String[]{student.getS_college()});
+        } else if (teacher != null) {
+            condition.put("s_college", new String[]{teacher.getT_college()});
+        }
 
         StudentService service = new StudentServiceImpl();
         PageBean<Student> pb =  service.findStudentByPage(currentPage,rows,condition);
@@ -39,11 +50,7 @@ public class FindStudentByPageServlet extends HttpServlet {
         request.setAttribute("pb",pb);
         request.setAttribute("condition",condition);//存入查询条件
         request.setCharacterEncoding("utf-8");
-        HttpSession session = request.getSession();
-        Student student= (Student)session.getAttribute("student");
-
-        Admin admin= (Admin)session.getAttribute("admin");
-        Teacher teacher= (Teacher)session.getAttribute("teacher");
+        
         if (student != null && admin == null && teacher == null) {
             request.getRequestDispatcher("/WEB-INF/student/sFindStudentList.jsp").forward(request, response);
         } else if (admin != null && student == null && teacher == null) {

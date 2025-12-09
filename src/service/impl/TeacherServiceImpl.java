@@ -22,6 +22,16 @@ public class TeacherServiceImpl implements TeacherService {
     }
 
     @Override
+    public List<Teacher> findByCollege(String college) {
+        return dao.findByCollege(college);
+    }
+
+    @Override
+    public List<Teacher> findByCondition(java.util.Map<String, String[]> condition) {
+        return dao.findByCondition(condition);
+    }
+
+    @Override
     public List<Course> findMySelfOptionalCourse(String T_id) {
         return dao.findMySelfOptionalCourse(T_id);
     }

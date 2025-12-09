@@ -31,9 +31,9 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">学院</label>
                     <div class="layui-input-block">
-                        <select name="selectCollege">
+                        <select name="selectCollege" lay-filter="selectCollege">
 
-                            <option selected></option>
+                            <option value="">请选择学院</option>
 
                             <c:forEach items="${collegeLists}" var="collegeList">
                                 <option value="${collegeList.college}">${collegeList.college}</option>
@@ -44,11 +44,8 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">系别</label>
                     <div class="layui-input-block">
-                        <select name="selectDepartment" lay-search>
+                        <select name="selectDepartment" lay-search lay-filter="selectDepartment">
                             <option selected></option>
-                            <c:forEach items="${departmentLists}" var="departmentList">
-                                <option>${departmentList.department}</option>
-                            </c:forEach>
                         </select>
                     </div>
                 </div>
@@ -57,9 +54,6 @@
                     <div class="layui-input-block">
                         <select name="selectClass" lay-search>
                             <option selected></option>
-                            <c:forEach items="${classLists}" var="classList">
-                                <option>${classList.cclass}</option>
-                            </c:forEach>
                         </select>
                     </div>
                 </div>
@@ -120,8 +114,46 @@
 </script>
 
 <script>
-    layui.use('form', function(){
+    layui.use(['form', 'jquery'], function(){
+        var form = layui.form;
+        var $ = layui.jquery;
 
+        // Listen to college select
+        form.on('select(selectCollege)', function(data){
+            var college = data.value;
+            // Clear department and class
+            $('select[name="selectDepartment"]').html('<option value="">请选择系别</option>');
+            $('select[name="selectClass"]').html('<option value="">请选择班级</option>');
+            form.render('select');
+
+            if(college){
+                $.get("${pageContext.request.contextPath}/getCDCInfoServlet", {action:"getDepartments", college:college}, function(res){
+                    $.each(res, function(index, item){
+                        $('select[name="selectDepartment"]').append(new Option(item, item));
+                    });
+                    form.render('select');
+                });
+            }
+        });
+
+        // Listen to department select
+        form.on('select(selectDepartment)', function(data){
+            var department = data.value;
+            var college = $('select[name="selectCollege"]').val(); // Get current college
+
+            // Clear class
+            $('select[name="selectClass"]').html('<option value="">请选择班级</option>');
+            form.render('select');
+
+            if(department && college){
+                $.get("${pageContext.request.contextPath}/getCDCInfoServlet", {action:"getClasses", college:college, department:department}, function(res){
+                    $.each(res, function(index, item){
+                        $('select[name="selectClass"]').append(new Option(item, item));
+                    });
+                    form.render('select');
+                });
+            }
+        });
     });
 </script>
 </body>

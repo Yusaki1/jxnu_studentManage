@@ -16,6 +16,10 @@ public interface TeacherService {
 
     List<Teacher> findAll();
 
+    List<Teacher> findByCollege(String college);
+
+    List<Teacher> findByCondition(java.util.Map<String, String[]> condition);
+
     List<Course> findMySelfOptionalCourse(String T_id);
 
     Course findOptionalCourseByCourseId(String cid);

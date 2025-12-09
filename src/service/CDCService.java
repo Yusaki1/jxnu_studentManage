@@ -17,4 +17,18 @@ public interface CDCService {
     List<CDC> findAllClass();
 
     List<CDC> findAll();
+
+    List<CDC> findByCollege(String college);
+
+    List<CDC> findByCondition(java.util.Map<String, String[]> condition);
+
+    List<String> findDepartmentsByCollege(String college);
+
+    List<String> findClassesByCollegeAndDepartment(String college, String department);
+
+    void addCDC(CDC cdc);
+
+    void deleteCDC(CDC cdc);
+
+    void updateCDC(CDC oldCDC, CDC newCDC);
 }

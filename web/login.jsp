@@ -18,7 +18,7 @@
 <body>
 <div class="frame-main">
     <div class="login-main">
-        <header class="layui-elip">学生信息管理系统</header>
+        <header class="layui-elip">JUFE 学生信息管理系统</header>
         <form class="layui-form" action="" name="formf" method="post">
 
             <div class="layui-input-inline">
@@ -64,7 +64,7 @@
         </form>
     </div>
 </div>
-<footer style="position:absolute;bottom:0;width:100%;height:30px; text-align: center;">© 2018-2019.YOYLING.COM</footer>
+<footer style="position:absolute;bottom:0;width:100%;height:30px; text-align: center;">© YOYLING.COM</footer>
 <script src="layui.js"></script>
 <script src="./lay/modules/layer.js"></script>
 

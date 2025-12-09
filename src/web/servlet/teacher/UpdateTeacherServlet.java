@@ -1,6 +1,5 @@
 package web.servlet.teacher;
 
-import com.sun.org.apache.regexp.internal.RE;
 import domain.CDC;
 import domain.Student;
 import domain.Teacher;

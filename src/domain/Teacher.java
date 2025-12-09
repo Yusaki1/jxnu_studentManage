@@ -7,6 +7,9 @@ public class Teacher {
     private String t_education;
     private String t_title;
     private String t_password;
+    private String t_college;
+    private String t_department;
+    private String t_class;
 
     public String getT_id() {
         return t_id;
@@ -56,6 +59,30 @@ public class Teacher {
         this.t_password = t_password;
     }
 
+    public String getT_college() {
+        return t_college;
+    }
+
+    public void setT_college(String t_college) {
+        this.t_college = t_college;
+    }
+
+    public String getT_department() {
+        return t_department;
+    }
+
+    public void setT_department(String t_department) {
+        this.t_department = t_department;
+    }
+
+    public String getT_class() {
+        return t_class;
+    }
+
+    public void setT_class(String t_class) {
+        this.t_class = t_class;
+    }
+
     @Override
     public String toString() {
         return "Teacher{" +
@@ -65,6 +92,9 @@ public class Teacher {
                 ", t_education='" + t_education + '\'' +
                 ", t_title='" + t_title + '\'' +
                 ", t_password='" + t_password + '\'' +
+                ", t_college='" + t_college + '\'' +
+                ", t_department='" + t_department + '\'' +
+                ", t_class='" + t_class + '\'' +
                 '}';
     }
 }

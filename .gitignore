@@ -2,3 +2,6 @@ sims_war.war
 out
 /hello.txt
 .idea
+target/
+*.DS_Store
+*.class

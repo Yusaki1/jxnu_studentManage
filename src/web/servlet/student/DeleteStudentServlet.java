@@ -22,7 +22,7 @@ public class DeleteStudentServlet extends HttpServlet {
         StudentService service = new StudentServiceImpl();
         service.deleteStudentById(studentid);
 //        request.getRequestDispatcher("/findStudentByPageServlet").forward(request,response);
-        response.sendRedirect("findStudentByPageServlet");
+        response.sendRedirect(request.getContextPath()+"/findStudentByPageServlet");
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

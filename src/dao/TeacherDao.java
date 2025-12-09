@@ -13,6 +13,10 @@ public interface TeacherDao {
 
     List<Teacher> findAll();
 
+    List<Teacher> findByCollege(String college);
+
+    List<Teacher> findByCondition(java.util.Map<String, String[]> condition);
+
     List<Course> findMySelfOptionalCourse(String t_id);
 
     Course findOptionalCourseByCourseId(String cid);

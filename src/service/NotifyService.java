@@ -13,11 +13,14 @@ public interface NotifyService {
      */
     void addNotify(Notify notify);
 
+    void updateNotify(Notify notify);
+
     List<Notify> find();
 
     List<Notify> findAll();
 
     void deleteNotifyById(String notifyid);
 
+    Notify findById(String id);
 
 }

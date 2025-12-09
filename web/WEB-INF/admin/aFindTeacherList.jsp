@@ -21,12 +21,31 @@
                     <a href="">教师管理</a>
                     <a><cite>查询教师</cite></a>
                 </span>
+                <form style="padding-top: 20px;" action="${pageContext.request.contextPath}/teacherListServlet" method="post">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label" style="width: auto;">姓名</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="t_name" value="${condition.t_name[0]}" autocomplete="off" class="layui-input">
+                            </div>
+                            <label class="layui-form-label" style="width: auto;">工号</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="t_id" value="${condition.t_id[0]}" autocomplete="off" class="layui-input">
+                            </div>
+
+                            <div class="layui-input-inline">
+                                <button type="submit" class="layui-btn">查询</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
                 <table class="layui-table" lay-filter="test">
                     <thead>
                     <tr>
                         <th>ID</th>
                         <th>工号</th>
                         <th>姓名</th>
+                        <th>学院</th>
                         <th>性别</th>
                         <th>文化程度</th>
                         <th>职称</th>
@@ -39,6 +58,7 @@
                             <td>${t.count}</td>
                             <td>${teacher.t_id}</td>
                             <td>${teacher.t_name}</td>
+                            <td>${teacher.t_college}</td>
                             <td>${teacher.t_sex}</td>
                             <td>${teacher.t_education}</td>
                             <td>${teacher.t_title}</td>

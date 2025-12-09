@@ -40,7 +40,10 @@
                         <td>${n.count}</td>
                         <td>${notify.notifyDate}</td>
                         <td>${notify.notifyInfo}</td>
-                        <td><a class="layui-btn layui-btn-danger" href="javascript:deleteNotify(${notify.id});">删除</a></td>
+                        <td>
+                            <a class="layui-btn layui-btn-normal" href="${pageContext.request.contextPath}/updateNotifyServlet?id=${notify.id}">修改</a>
+                            <a class="layui-btn layui-btn-danger" href="javascript:deleteNotify(${notify.id});">删除</a>
+                        </td>
                     </tr>
                 </c:forEach>
             </table>

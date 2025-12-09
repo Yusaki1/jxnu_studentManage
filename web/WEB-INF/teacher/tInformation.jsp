@@ -21,7 +21,7 @@
                 <a href="">个人信息管理</a>
                 <a><cite>个人信息</cite></a>
             </span>
-            <form class="layui-form" action="" style="padding-top: 50px" method="post">
+            <form class="layui-form" action="${pageContext.request.contextPath}/teacherInfomationUpdateServlet" style="padding-top: 50px" method="post">
                 <div class="layui-form-item">
                     <label class="layui-form-label">工号</label>
                     <div class="layui-input-block">
@@ -31,31 +31,40 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">学院</label>
                     <div class="layui-input-block">
-                        <select name="selectCollege" readonly="readonly">
-                            <option selected></option>
+                        <select name="selectCollege" lay-search>
+                            <option value=""></option>
+                            <c:forEach items="${collegeLists}" var="item">
+                                <option value="${item.college}" <c:if test="${item.college == teacher.t_college}">selected</c:if>>${item.college}</option>
+                            </c:forEach>
                         </select>
                     </div>
                 </div>
                 <div class="layui-form-item">
                     <label class="layui-form-label">系别</label>
                     <div class="layui-input-block">
-                        <select name="selectDepartment" readonly="readonly">
-                            <option selected></option>
+                        <select name="selectDepartment" lay-search>
+                            <option value=""></option>
+                            <c:forEach items="${departmentLists}" var="item">
+                                <option value="${item.department}" <c:if test="${item.department == teacher.t_department}">selected</c:if>>${item.department}</option>
+                            </c:forEach>
                         </select>
                     </div>
                 </div>
                 <div class="layui-form-item">
                     <label class="layui-form-label">班级</label>
                     <div class="layui-input-block">
-                        <select name="selectClass" readonly="readonly">
-                            <option selected></option>
+                        <select name="selectClass" lay-search>
+                            <option value=""></option>
+                            <c:forEach items="${classLists}" var="item">
+                                <option value="${item.cclass}" <c:if test="${item.cclass == teacher.t_class}">selected</c:if>>${item.cclass}</option>
+                            </c:forEach>
                         </select>
                     </div>
                 </div>
                 <div class="layui-form-item">
                     <label class="layui-form-label">姓名</label>
                     <div class="layui-input-block">
-                        <input type="text" name="student-name" id="student-name" value="${teacher.t_name}" placeholder="" autocomplete="off" class="layui-input">
+                        <input type="text" name="teacher-name" id="teacher-name" value="${teacher.t_name}" placeholder="" autocomplete="off" class="layui-input">
                     </div>
                 </div>
                 <div class="layui-form-item">
@@ -65,21 +74,28 @@
                     <div class="layui-inline">
                         <label class="layui-form-label">性别</label>
                         <div class="layui-input-block">
-                            <input type="radio" name="student-sex" id="idsex" value="男" title="男">
-                            <input type="radio" name="student-sex" id="idsex2" value="女" title="女">
+                            <input type="radio" name="teacher-sex" id="idsex" value="男" title="男">
+                            <input type="radio" name="teacher-sex" id="idsex2" value="女" title="女">
                         </div>
                     </div>
                     <div class="layui-inline">
                         <label class="layui-form-label">文化程度</label>
                         <div class="layui-input-block">
-                            <input type="text" name="student-age" id="student-age" value="${teacher.t_education}" placeholder="" autocomplete="off" class="layui-input">
+                            <input type="text" name="teacher-education" id="teacher-education" value="${teacher.t_education}" placeholder="" autocomplete="off" class="layui-input">
                         </div>
                     </div>
                     <div class="layui-inline">
                         <label class="layui-form-label">职称</label>
                         <div class="layui-input-block">
-                            <input type="text" name="student-phone" id="student-phone" value="${teacher.t_title}" placeholder="" autocomplete="off" class="layui-input">
+                            <input type="text" name="teacher-title" id="teacher-title" value="${teacher.t_title}" placeholder="" autocomplete="off" class="layui-input">
                         </div>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="formDemo">修改</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                        <span style="color: red; padding-left: 20px;">${update_msg}</span>
                     </div>
                 </div>
             </form>

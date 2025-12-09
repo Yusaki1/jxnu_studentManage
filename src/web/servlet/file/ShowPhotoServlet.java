@@ -1,14 +1,12 @@
 package web.servlet.file;
 
-import com.sun.image.codec.jpeg.JPEGCodec;
-import com.sun.image.codec.jpeg.JPEGImageDecoder;
-import com.sun.image.codec.jpeg.JPEGImageEncoder;
 import domain.Photo;
 import domain.Student;
 import domain.Teacher;
 import service.PhotoService;
 import service.impl.PhotoServiceImpl;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -62,13 +60,10 @@ public class ShowPhotoServlet extends HttpServlet {
 
             // 得到图片的文件流
             InputStream imageIn = new FileInputStream(new File(imagePath));
-            // 得到输入的编码器，将文件流进行jpg格式编码
-            JPEGImageDecoder decoder = JPEGCodec.createJPEGDecoder(imageIn);
             // 得到编码后的图片对象
-            BufferedImage image = decoder.decodeAsBufferedImage();
-            // 得到输出的编码器
-            JPEGImageEncoder encoder = JPEGCodec.createJPEGEncoder(output);
-            encoder.encode(image);// 对图片进行输出编码
+            BufferedImage image = ImageIO.read(imageIn);
+            // 对图片进行输出编码
+            ImageIO.write(image, "jpg", output);
             imageIn.close();// 关闭文件流
         }
 

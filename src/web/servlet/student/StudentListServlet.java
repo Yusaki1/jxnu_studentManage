@@ -20,16 +20,25 @@ public class StudentListServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         //调用StudentService完成查询
         StudentService studentService = new StudentServiceImpl();
-        List<Student> students = studentService.findAll();
-        //将list存入request域
-        request.setAttribute("students",students);
-
-        request.setCharacterEncoding("utf-8");
-
+        List<Student> students = null;
+        
         HttpSession session = request.getSession();
         Student student= (Student)session.getAttribute("student");
         Admin admin= (Admin)session.getAttribute("admin");
         Teacher teacher= (Teacher)session.getAttribute("teacher");
+
+        if (admin != null) {
+            students = studentService.findAll();
+        } else if (student != null) {
+            students = studentService.findByCollege(student.getS_college());
+        } else if (teacher != null) {
+            students = studentService.findByCollege(teacher.getT_college());
+        }
+
+        //将list存入request域
+        request.setAttribute("students",students);
+
+        request.setCharacterEncoding("utf-8");
         if (student != null && admin == null && teacher == null) {
             request.getRequestDispatcher("/WEB-INF/student/studentList.jsp").forward(request, response);
         } else if (admin != null && student == null && teacher == null) {

@@ -48,6 +48,11 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    public List<Student> findByCollege(String college) {
+        return dao.findByCollege(college);
+    }
+
+    @Override
     public Student login(Student student) {
         return dao.findStudentidAndPassword(student.getS_id(),student.getS_password());
     }

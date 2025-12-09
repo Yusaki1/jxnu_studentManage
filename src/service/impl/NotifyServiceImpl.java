@@ -16,6 +16,11 @@ public class NotifyServiceImpl implements NotifyService {
     }
 
     @Override
+    public void updateNotify(Notify notify) {
+        dao.update(notify);
+    }
+
+    @Override
     public List<Notify> find() {
         return dao.findNotify();
     }
@@ -28,5 +33,10 @@ public class NotifyServiceImpl implements NotifyService {
     @Override
     public void deleteNotifyById(String notifyid) {
         dao.deleteNotifyById(notifyid);
+    }
+
+    @Override
+    public Notify findById(String id) {
+        return dao.findById(id);
     }
 }

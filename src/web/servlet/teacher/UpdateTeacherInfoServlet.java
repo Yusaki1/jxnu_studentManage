@@ -24,6 +24,9 @@ public class UpdateTeacherInfoServlet extends HttpServlet {
         String sex = request.getParameter("teacher-sex");
         String education = request.getParameter("teacher-education");
         String title = request.getParameter("teacher-title");
+        String college = request.getParameter("selectCollege");
+        String department = request.getParameter("selectDepartment");
+        String tClass = request.getParameter("selectClass");
 
         Teacher updateTeacher = new Teacher();
         //判断输入位数是否大于数据库位数
@@ -37,6 +40,9 @@ public class UpdateTeacherInfoServlet extends HttpServlet {
             updateTeacher.setT_sex(sex);
             updateTeacher.setT_education(education);
             updateTeacher.setT_title(title);
+            updateTeacher.setT_college(college);
+            updateTeacher.setT_department(department);
+            updateTeacher.setT_class(tClass);
 
             //调用TeacherUpdate服务
             TeacherService service = new TeacherServiceImpl();

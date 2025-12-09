@@ -38,7 +38,7 @@
                     <a class="" href="javascript:;">学院专业管理</a>
                     <dl class="layui-nav-child">
                         <dd><a href="${pageContext.request.contextPath}/cdcListServlet">学院专业查询</a></dd>
-                        <dd><a href="#">学院专业增加</a></dd>
+                        <dd><a href="${pageContext.request.contextPath}/addCDCServlet">学院专业增加</a></dd>
                     </dl>
                 </li>
                 <li class="layui-nav-item">

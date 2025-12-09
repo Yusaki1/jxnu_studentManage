@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet("/cdcListServlet")
 public class CDCListServlet extends HttpServlet {
@@ -24,14 +25,25 @@ public class CDCListServlet extends HttpServlet {
         request.setCharacterEncoding("utf-8");
         //调用StudentService完成查询
         CDCService service = new CDCServiceImpl();
-        List<CDC> cdcs = service.findAll();
-        //将list存入request域
-        request.setAttribute("cdcs",cdcs);
+        List<CDC> cdcs = null;
 
         HttpSession session = request.getSession();
         Student student= (Student)session.getAttribute("student");
         Admin admin= (Admin)session.getAttribute("admin");
         Teacher teacher= (Teacher)session.getAttribute("teacher");
+
+        if (admin != null) {
+            Map<String, String[]> condition = request.getParameterMap();
+            cdcs = service.findByCondition(condition);
+            request.setAttribute("condition", condition);
+        } else if (student != null) {
+            cdcs = service.findByCollege(student.getS_college());
+        } else if (teacher != null) {
+            cdcs = service.findByCollege(teacher.getT_college());
+        }
+        
+        //将list存入request域
+        request.setAttribute("cdcs",cdcs);
 
         if (student != null && admin == null && teacher == null) {
             request.getRequestDispatcher("/WEB-INF/student/sCDCList.jsp").forward(request, response);

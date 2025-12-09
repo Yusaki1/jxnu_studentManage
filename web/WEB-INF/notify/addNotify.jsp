@@ -60,7 +60,10 @@
                     <td>${notify.id}</td>
                     <td>${notify.notifyDate}</td>
                     <td>${notify.notifyInfo}</td>
-                    <td><button class="layui-btn layui-btn-normal">修改</button><button class="layui-btn layui-btn-danger">删除</button></td>
+                    <td>
+                        <a class="layui-btn layui-btn-normal" href="${pageContext.request.contextPath}/updateNotifyServlet?id=${notify.id}">修改</a>
+                        <a class="layui-btn layui-btn-danger" href="javascript:deleteNotify(${notify.id});">删除</a>
+                    </td>
                 </tr>
             </c:forEach>
             </table>
@@ -81,6 +84,13 @@
         var element = layui.element;
         element.init();
     });
+</script>
+<script>
+    function deleteNotify(n_id) {
+        if (confirm("你确定删除该通知吗？")) {
+            location.href = "${pageContext.request.contextPath}/deleteNotifyServlet?id=" + n_id;
+        }
+    }
 </script>
 
 </body>

@@ -31,18 +31,18 @@ public class AddTeacherInfoServlet extends HttpServlet {
             String education = request.getParameter("teacher-education");
             String title = request.getParameter("teacher-title");
 
-//            String college = request.getParameter("selectCollege");
-//            String department = request.getParameter("selectDepartment");
-//            String cclass = request.getParameter("selectClass");
-//            if ("".equals(college)) {
-//                college = "待分配";
-//            }
-//            if ("".equals(department)) {
-//                department = "待分配";
-//            }
-//            if ("".equals(cclass)) {
-//                cclass = "待分配";
-//            }
+            String college = request.getParameter("selectCollege");
+            String department = request.getParameter("selectDepartment");
+            String cclass = request.getParameter("selectClass");
+            if ("".equals(college) || college == null) {
+                college = "待分配";
+            }
+            if ("".equals(department) || department == null) {
+                department = "待分配";
+            }
+            if ("".equals(cclass) || cclass == null) {
+                cclass = "待分配";
+            }
 
             Teacher updateTeacher = new Teacher();
 
@@ -51,9 +51,9 @@ public class AddTeacherInfoServlet extends HttpServlet {
             updateTeacher.setT_sex(sex);
             updateTeacher.setT_education(education);
             updateTeacher.setT_title(title);
-//            updateTeacher.setT_college(college);
-//            updateTeacher.setT_department(department);
-//            updateTeacher.setT_class(cclass);
+            updateTeacher.setT_college(college);
+            updateTeacher.setT_department(department);
+            updateTeacher.setT_class(cclass);
 
             service.addTeacherAllInfo(updateTeacher);
             request.setAttribute("update_msg", "添加成功！" + String.format("%tT", new Date()));

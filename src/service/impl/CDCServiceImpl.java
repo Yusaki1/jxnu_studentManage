@@ -29,4 +29,39 @@ public class CDCServiceImpl implements CDCService {
     public List<CDC> findAll() {
         return dao.findAll();
     }
+
+    @Override
+    public List<CDC> findByCollege(String college) {
+        return dao.findByCollege(college);
+    }
+
+    @Override
+    public List<CDC> findByCondition(java.util.Map<String, String[]> condition) {
+        return dao.findByCondition(condition);
+    }
+
+    @Override
+    public List<String> findDepartmentsByCollege(String college) {
+        return dao.findDepartmentsByCollege(college);
+    }
+
+    @Override
+    public List<String> findClassesByCollegeAndDepartment(String college, String department) {
+        return dao.findClassesByCollegeAndDepartment(college, department);
+    }
+
+    @Override
+    public void addCDC(CDC cdc) {
+        dao.add(cdc);
+    }
+
+    @Override
+    public void deleteCDC(CDC cdc) {
+        dao.delete(cdc);
+    }
+
+    @Override
+    public void updateCDC(CDC oldCDC, CDC newCDC) {
+        dao.update(oldCDC, newCDC);
+    }
 }

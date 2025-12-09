@@ -1,6 +1,8 @@
 package domain;
 
-public class CDC {
+import java.io.Serializable;
+
+public class CDC implements Serializable {
 
     private String college;
     private String department;

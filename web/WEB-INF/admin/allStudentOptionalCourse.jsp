@@ -43,7 +43,7 @@
                         <td>${optionalcourse.c_info}</td>
                         <td>${optionalcourse.t_id}</td>
                         <td>${optionalcourse.t_name}</td>
-                        <td><a class="layui-btn layui-btn-danger" href="javascript:deleteCourse(${optionalcourse.c_id});">删除</a></td>
+                        <td><a class="layui-btn layui-btn-danger" href="javascript:deleteCourse('${optionalcourse.c_id}');">删除</a></td>
                     </tr>
                 </c:forEach>
             </table>
@@ -66,7 +66,7 @@
 </script>
 <script>
     function deleteCourse(c_id) {
-        if (confirm("你确定删除该学生吗？")) {
+        if (confirm("你确定删除该课程吗？")) {
             location.href = "${pageContext.request.contextPath}/doDeleteSelectCourseServlet?cid=" + c_id;
         }
     }

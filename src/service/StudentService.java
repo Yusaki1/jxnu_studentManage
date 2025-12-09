@@ -25,6 +25,8 @@ public interface StudentService {
      */
     List<Student> findAll();
 
+    List<Student> findByCollege(String college);
+
     Student login(Student student);
 
     Student findStudentById(Student student);

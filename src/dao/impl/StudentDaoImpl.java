@@ -32,6 +32,18 @@ public class StudentDaoImpl implements StudentDao {
     }
 
     @Override
+    public List<Student> findByCollege(String college) {
+        try {
+            String sql = "select * from student where s_college = ?";
+            List<Student> students = template.query(sql, new BeanPropertyRowMapper<Student>(Student.class), college);
+            return students;
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
     public Student findStudentidAndPassword(String id,String password) {
         try {
             String sql = "select * from student where s_id = ? and s_password = ?";
@@ -129,8 +141,10 @@ public class StudentDaoImpl implements StudentDao {
     @Override
     public void deleteStudentById(String studentid) {
         try {
-            String sql = "delete from student where s_id=?";
-            template.update(sql,studentid);
+            String sql1 = "delete from select_course where s_id=?";
+            template.update(sql1,studentid);
+            String sql2 = "delete from student where s_id=?";
+            template.update(sql2,studentid);
         } catch (DataAccessException e) {
             e.printStackTrace();
         }

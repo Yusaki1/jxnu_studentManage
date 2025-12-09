@@ -23,6 +23,16 @@ public class NotifyDaoImpl implements NotifyDao {
     }
 
     @Override
+    public void update(Notify notify) {
+        try {
+            String sql = "update notify set notifyDate=?, notifyInfo=? where id=?";
+            template.update(sql, notify.getNotifyDate(), notify.getNotifyInfo(), notify.getId());
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
     public List<Notify> findAllNotify() {
         try {
             String sql = "select * from notify order by id DESC";
@@ -41,6 +51,17 @@ public class NotifyDaoImpl implements NotifyDao {
             template.update(sql,notifyid);
         } catch (DataAccessException e) {
             e.printStackTrace();
+        }
+    }
+
+    @Override
+    public Notify findById(String id) {
+        try {
+            String sql = "select * from notify where id=?";
+            return template.queryForObject(sql, new BeanPropertyRowMapper<Notify>(Notify.class), id);
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 

@@ -1,6 +1,8 @@
 package domain;
 
-public class Notify {
+import java.io.Serializable;
+
+public class Notify implements Serializable {
 
     private String id;
     private String notifyInfo;
